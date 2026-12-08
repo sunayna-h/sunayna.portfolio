@@ -240,15 +240,14 @@
   addEventListener("resize", onScroll);
   onScroll();
 
-  /* ---------- kelp forest of skills: stalks are skill areas, floats are skills, seabed stones are projects ---------- */
-  const cv = document.getElementById("net");
-  if (!cv) return;
-  const ctx = cv.getContext("2d");
+  /* ---------- lighthouse of skills: the beam sweeps across buoys, one per skill area ---------- */
+  const host = document.getElementById("beacon");
+  if (!host) return;
   const AREAS = [
     ["Deep learning", "#b49bff", ["PyTorch", "TensorFlow", "U-Net family", "Transformers", "Bayesian NN", "LSTM"]],
-    ["Computer vision", "#ff9fdc", ["Segmentation", "Downscaling", "Medical imaging"]],
     ["Machine learning", "#5ef2d6", ["scikit-learn", "XGBoost", "LightGBM", "Model fusion", "Uncertainty", "SHAP"]],
     ["Data analysis", "#8fd8ff", ["Python", "pandas", "SQL", "Statistics", "Visualisation", "Leakage audits"]],
+    ["Computer vision", "#ff9fdc", ["Segmentation", "Downscaling", "Medical imaging"]],
     ["Geospatial", "#a6f08f", ["Earth Engine", "QGIS / ArcGIS", "GDAL / rasterio"]],
     ["Web development", "#ffd166", ["JavaScript", "React", "Node.js", "MongoDB", "PHP & MySQL"]],
   ];
@@ -258,136 +257,73 @@
                            "LightGBM", "Model fusion", "Uncertainty", "SHAP", "Python", "pandas", "Statistics", "Visualisation", "Leakage audits",
                            "Earth Engine", "QGIS / ArcGIS", "GDAL / rasterio"]],
     ["FinAssist", ["JavaScript", "React", "Node.js", "MongoDB"]],
-    ["Employee mgmt", ["JavaScript", "React", "Node.js", "MongoDB"]],
+    ["Employee management", ["JavaScript", "React", "Node.js", "MongoDB"]],
     ["Cycle tracker", ["PHP & MySQL", "SQL"]],
   ];
-  const stalks = AREAS.map(([name, color, skills], i) => ({ name, color, i, skills: skills.map((s, j) => ({ name: s, j, color, x: 0, y: 0 })) }));
-  const leaves = stalks.flatMap(s => s.skills.map(l => Object.assign(l, { stalk: s })));
-  const stones = PROJECTS.map(([name, uses], i) => ({ name, i, uses: new Set(uses), x: 0, y: 0 }));
+  const usedIn = AREAS.map(([, , sk]) => PROJECTS.filter(([, u]) => sk.some(s => u.includes(s))).map(([n]) => n));
 
-  let W = 0, H = 0;
-  function sizeNet() {
-    W = cv.offsetWidth; H = cv.offsetHeight;   // layout size, unaffected by the reveal transform
-    cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const W = 1100, H = 480, LX = 128, LY = 150;
+  const spots = [[420, 300], [600, 262], [790, 300], [960, 272], [520, 400], [800, 410]];
+  let k = 7; const rnd = () => (k = (k * 9301 + 49297) % 233280) / 233280;
+  let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="false">
+    <defs><linearGradient id="bSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030a16"/><stop offset="1" stop-color="#0d2340"/></linearGradient>
+    <linearGradient id="bSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2238"/><stop offset="1" stop-color="#020a14"/></linearGradient>
+    <linearGradient id="bBeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6c8" stop-opacity=".75"/><stop offset=".6" stop-color="#fff6c8" stop-opacity=".18"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient>
+    <radialGradient id="bGlow"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient></defs>
+    <rect width="${W}" height="${H}" fill="url(#bSky)"/>`;
+  for (let i = 0; i < 90; i++) s += `<circle cx="${(rnd() * W).toFixed(1)}" cy="${(rnd() * 220).toFixed(1)}" r="${(rnd() * 1.3 + .3).toFixed(2)}" fill="#fff" opacity="${(rnd() * .6 + .2).toFixed(2)}"/>`;
+  s += `<circle cx="560" cy="64" r="24" fill="#f4f1e0" opacity=".9"/><circle cx="570" cy="58" r="22" fill="#081a2e"/>
+    <rect y="230" width="${W}" height="${H - 230}" fill="url(#bSea)"/>`;
+  for (let i = 0; i < 26; i++) { const y = 240 + i * 9 + rnd() * 6, x = rnd() * W; s += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x + 30 + rnd() * 60).toFixed(1)}" y2="${y.toFixed(1)}" stroke="#7fb3d6" stroke-opacity=".18"/>`; }
+  s += `<polygon class="beam" points="${LX},${LY} 1500,${LY - 95} 1500,${LY + 95}" fill="url(#bBeam)" style="transform-box:view-box;transform-origin:${LX}px ${LY}px"/>
+    <path d="M40 ${H} L60 330 L110 300 L170 310 L215 350 L240 ${H}Z" fill="#050d18"/>
+    <path d="M104 304 L112 168 L144 168 L152 304Z" fill="#e9e4d8"/><path d="M106 270 L150 270 L148 240 L108 240Z M109 212 L147 212 L146 190 L110 190Z" fill="#b7372f"/>
+    <rect x="108" y="140" width="40" height="28" fill="#1b2a38"/><circle cx="${LX}" cy="${LY + 4}" r="40" fill="url(#bGlow)" opacity=".8"/><rect x="113" y="145" width="30" height="20" fill="#fff6c8"/>
+    <path d="M104 140 L128 118 L152 140Z" fill="#1b2a38"/>`;
+  AREAS.forEach(([n, c], i) => { const [x, y] = spots[i];
+    s += `<g class="buoy" style="--c:${c}" tabindex="0" role="button" aria-label="${n}">
+      <rect class="hit" x="${x - 70}" y="${y - 20}" width="140" height="84"/>
+      <g class="bob"><line x1="${x}" y1="${y}" x2="${x}" y2="${y + 24}" stroke="#4c5f70" stroke-width="3"/>
+      <path d="M${x - 14} ${y + 22} L${x + 14} ${y + 22} L${x + 10} ${y + 34} L${x - 10} ${y + 34}Z" fill="#7a2a24"/>
+      <circle class="lamp" cx="${x}" cy="${y}" r="7"/></g><text x="${x}" y="${y + 56}" text-anchor="middle">${n}</text></g>`; });
+  host.querySelector(".beacon-scene").innerHTML = s + "</svg>";
+  host.querySelector(".beacon-tabs").innerHTML = AREAS.map(([n, c]) => `<button type="button" style="--c:${c}">${n}</button>`).join("");
+
+  const beam = host.querySelector(".beam"), buoys = [...host.querySelectorAll(".buoy")], bobs = buoys.map(b => b.querySelector(".bob"));
+  const tabs = [...host.querySelectorAll(".beacon-tabs button")];
+  const h3 = host.querySelector(".beacon-panel h3"), skillsP = host.querySelector(".beacon-skills"), usedP = host.querySelector(".beacon-used");
+  const ang = spots.map(([x, y]) => Math.atan2(y - LY, x - LX) * 180 / Math.PI);
+  let a = ang[0], target = null, shown = -1, phase = 0, last = 0;
+  function show(i) {
+    if (i === shown) return; shown = i;
+    buoys.forEach((b, j) => b.classList.toggle("lit", j === i));
+    tabs.forEach((b, j) => b.classList.toggle("on", j === i));
+    h3.textContent = AREAS[i][0]; h3.style.color = AREAS[i][1];
+    skillsP.textContent = AREAS[i][2].join(" · ");
+    usedP.textContent = "Used in: " + usedIn[i].join(", ");
   }
-  sizeNet();
-  addEventListener("resize", sizeNet);
-  new ResizeObserver(sizeNet).observe(cv);
+  show(0);
+  const hold = i => { target = target === i ? null : i; if (target !== null) show(i); };
+  buoys.forEach((b, i) => {
+    b.addEventListener("click", () => hold(i));
+    b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hold(i); } });
+  });
+  tabs.forEach((b, i) => b.addEventListener("click", () => { target = i; show(i); }));
 
-  let hover = null, pinned = null;
-  const focus = () => pinned || hover;
-  const small = () => W < 560;
-
-  // which skills and stones are lit by the current focus
-  function litSets(F) {
-    if (!F) return null;
-    const L = new Set(), S = new Set();
-    if (F.uses) { S.add(F); for (const l of leaves) if (F.uses.has(l.name)) L.add(l); }
-    else if (F.skills) { for (const l of F.skills) L.add(l); for (const s of stones) if (F.skills.some(l => s.uses.has(l.name))) S.add(s); }
-    else { L.add(F); for (const s of stones) if (s.uses.has(F.name)) S.add(s); }
-    return { L, S };
-  }
-
-  function draw(t) {
-    ctx.clearRect(0, 0, W, H);
-    const bed = H - (small() ? 70 : 78), top = 58, n = stalks.length, gap = W / n;
-    const lit = litSets(focus());
-
-    // seabed
-    const sand = ctx.createLinearGradient(0, bed - 10, 0, H);
-    sand.addColorStop(0, "rgba(120,110,80,0)"); sand.addColorStop(0.25, "rgba(110,98,70,.35)"); sand.addColorStop(1, "rgba(60,52,36,.55)");
-    ctx.fillStyle = sand; ctx.fillRect(0, bed - 10, W, H - bed + 10);
-
-    // stalks: a swaying curve from the seabed up, thicker at the base
-    for (const s of stalks) {
-      const step = (bed - top - 30) / 7.2, bx = gap * (s.i + 0.5), len = step * (s.skills.length + 1 + (s.i % 2) * 0.5);
-      const sway = h => Math.sin(t / 1700 + s.i * 0.9 + h * 2.2) * 16 * h * h + Math.sin(t / 900 + s.i) * 3 * h;
-      const pt = h => [bx + sway(h), bed - len * h];
-      const on = !lit || lit.L.has(s.skills[0]) || s.skills.some(l => lit.L.has(l));
-      ctx.globalAlpha = on ? 1 : 0.22;
-      for (let seg = 0; seg < 24; seg++) {
-        const [x0, y0] = pt(seg / 24), [x1, y1] = pt((seg + 1) / 24);
-        ctx.strokeStyle = `rgb(${110 + seg * 2},${118 + seg * 2},${48 + seg})`; ctx.lineWidth = 5.5 - seg * 0.17; ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-      }
-      // holdfast at the base
-      ctx.fillStyle = "rgba(90,86,48,.9)"; ctx.beginPath(); ctx.ellipse(bx, bed + 2, 11, 5, 0, 0, 6.29); ctx.fill();
-
-      // blades with a float (one skill each), alternating sides, staggered between neighbouring stalks
-      for (const l of s.skills) {
-        const h = (step * (l.j + 0.6 + (s.i % 2) * 0.5)) / len, [x, y] = pt(h);
-        const side = s.i === 0 ? 1 : s.i === stalks.length - 1 ? -1 : (l.j % 2 ? 1 : -1);   // outer stalks keep labels inside
-        const ang = side * (0.5 + 0.15 * Math.sin(t / 800 + l.j + s.i)) - Math.PI / 2 * 0;
-        const on2 = !lit || lit.L.has(l);
-        ctx.globalAlpha = on2 ? 1 : 0.2;
-        ctx.save(); ctx.translate(x, y); ctx.rotate(side > 0 ? -0.35 + 0.12 * Math.sin(t / 700 + l.j) : Math.PI + 0.35 - 0.12 * Math.sin(t / 700 + l.j));
-        const blade = ctx.createLinearGradient(0, 0, 30, 0);
-        blade.addColorStop(0, "rgba(150,150,60,.95)"); blade.addColorStop(1, "rgba(190,170,80,.35)");
-        ctx.fillStyle = blade; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(14, -7, 30, -1); ctx.quadraticCurveTo(15, 5, 0, 0); ctx.fill();
-        ctx.restore();
-        l.x = x; l.y = y;
-        const pulse = 0.8 + 0.2 * Math.sin(t / 650 + l.j + s.i), glowR = (lit && on2 ? 15 : 10) * pulse;
-        const g = ctx.createRadialGradient(x, y, 0, x, y, glowR);
-        g.addColorStop(0, "#ffffff"); g.addColorStop(0.25, l.color); g.addColorStop(1, l.color + "00");
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, glowR, 0, 6.29); ctx.fill();
-        if (!small() || (lit && on2)) {
-          ctx.font = "12px Inter, sans-serif"; ctx.textAlign = side > 0 ? "left" : "right"; ctx.fillStyle = "rgba(230,242,250,.92)";
-          ctx.fillText(l.name, x + side * 14, y + 4);
-        }
-      }
-      // area name above the tip
-      const [tx, ty] = pt(1);
-      s.x = tx; s.y = ty;
-      ctx.globalAlpha = on ? 1 : 0.3;
-      ctx.font = `600 ${small() ? 11 : 13}px Inter, sans-serif`; ctx.textAlign = "center"; ctx.fillStyle = s.color;
-      const words = small() ? s.name.split(" ") : [s.name];
-      words.forEach((w, wi) => ctx.fillText(w, tx, ty - 12 - (words.length - 1 - wi) * 13));
+  let seen = false;
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(host);
+  (function loop(now) {
+    requestAnimationFrame(loop);
+    const dt = Math.min(50, now - last); last = now;
+    if (!seen || document.hidden) return;
+    if (target === null) { phase += dt / 1000; a = 22 + Math.sin(phase * 0.45) * 15; }
+    else a += (ang[target] - a) * Math.min(1, dt / 160);
+    beam.style.transform = `rotate(${a.toFixed(2)}deg)`;
+    bobs.forEach((g, i) => g.setAttribute("transform", `translate(0 ${(Math.sin(now / 700 + i * 1.3) * 2.5).toFixed(2)})`));
+    if (target === null) {
+      let best = -1, bd = 3.5;
+      ang.forEach((g, i) => { const d = Math.abs(g - a); if (d < bd) { bd = d; best = i; } });
+      if (best >= 0) show(best);
     }
-    ctx.globalAlpha = 1;
-
-    // seabed stones (projects), labels on two alternating rows so they never collide
-    const sg = W / stones.length;
-    for (const st of stones) {
-      const x = sg * (st.i + 0.5), y = bed + 12, on = !lit || lit.S.has(st);
-      st.x = x; st.y = y;
-      ctx.globalAlpha = on ? 1 : 0.3;
-      const rg = ctx.createRadialGradient(x - 5, y - 5, 2, x, y, 18);
-      rg.addColorStop(0, lit && on ? "#fff3c4" : "#b8c2c8"); rg.addColorStop(1, lit && on ? "#b08a3a" : "#4c5a63");
-      ctx.fillStyle = rg; ctx.beginPath(); ctx.ellipse(x, y, 17, 10, 0, 0, 6.29); ctx.fill();
-      if (lit && on) { ctx.strokeStyle = "rgba(255,209,102,.8)"; ctx.lineWidth = 1.5; ctx.stroke(); }
-      ctx.font = `${small() ? 11 : 12}px Inter, sans-serif`; ctx.textAlign = "center"; ctx.fillStyle = "rgba(240,232,210,.95)";
-      ctx.fillText(st.name, x, y + 27 + (st.i % 2) * (small() ? 14 : 0));
-    }
-
-    // bubbles rise from each lit stone to the skills it used
-    if (lit) {
-      for (const st of lit.S) for (const l of lit.L) {
-        if (!st.uses.has(l.name)) continue;
-        for (let b = 0; b < 3; b++) {
-          const p = ((t / 2600 + b / 3 + (l.j + l.stalk.i) * 0.07) % 1);
-          const x = st.x + (l.x - st.x) * p + Math.sin(t / 300 + b + p * 9) * 3, y = st.y + (l.y - st.y) * p;
-          ctx.globalAlpha = Math.sin(p * Math.PI) * 0.85;
-          ctx.strokeStyle = "rgba(225,250,255,.9)"; ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.arc(x, y, 2.2 + p * 1.6, 0, 6.29); ctx.stroke();
-        }
-      }
-      ctx.globalAlpha = 1;
-    }
-  }
-
-  let visible = false;
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(cv);
-  (function loop(t) { requestAnimationFrame(loop); if (!visible || document.hidden) return; draw(t); })(0);
-
-  const at = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
-  function pick(x, y) {
-    let best = null, bd = 20 * 20;
-    for (const o of [...leaves, ...stones]) { const d = (o.x - x) ** 2 + (o.y - y) ** 2; if (d < bd) { bd = d; best = o; } }
-    if (best) return best;
-    for (const s of stalks) if (Math.abs(s.x - x) < 46 && y > s.y - 40 && y < s.y + 6) return s;   // the area label at the tip
-    return null;
-  }
-  cv.addEventListener("pointermove", e => { const [x, y] = at(e); hover = pick(x, y); cv.style.cursor = hover ? "pointer" : "default"; });
-  cv.addEventListener("pointerleave", () => { hover = null; });
-  cv.addEventListener("click", e => { const [x, y] = at(e); const p = pick(x, y); pinned = p && p !== pinned ? p : null; });
+  })(0);
 })();
