@@ -240,8 +240,5 @@ footer { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center
   .langs small { grid-column: 2; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; translate: none; rotate: none; scale: none; }
-  .hero-inner, .card:hover, .stats div:hover { transform: none !important; }
   html { scroll-behavior: auto; }
 }

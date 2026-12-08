@@ -43,7 +43,7 @@
     return +sections[sections.length - 1].dataset.depth;
   }
 
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 
   function fraction() {
     const max = document.documentElement.scrollHeight - innerHeight;
@@ -102,7 +102,6 @@
     requestAnimationFrame(step);
   }
 
-  if (reduce) return;
 
   // depth parallax: bigger (closer) creatures drift faster than small, distant ones
   const creatures = [...document.querySelectorAll(".life .cr")].map(el => {
