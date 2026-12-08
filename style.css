@@ -242,3 +242,67 @@ footer { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* ================= ocean features ================= */
+/* marine snow, plankton and bubbles */
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
+
+/* submarine on the depth gauge */
+.gauge-dot { width: 44px; height: 24px; margin: -12px 0 0 -22px; border-radius: 0; background: none; box-shadow: none; }
+.gauge-dot .sub { width: 44px; height: 24px; display: block; transform: rotate(68deg); filter: drop-shadow(0 0 8px rgba(255,209,102,.55)); animation: bob 2.4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: rotate(68deg) translateX(-2px) translateY(1px); } }
+.gauge-dot .prop { transform-box: fill-box; transform-origin: center; animation: spin .35s linear infinite; }
+@keyframes spin { to { transform: scaleY(-1); } }
+.gauge-dot .trail { position: absolute; left: 50%; top: -6px; width: 5px; height: 5px; border-radius: 50%; border: 1px solid rgba(220,250,255,.7); animation: trail 1.6s ease-out infinite; }
+.gauge-dot .trail:nth-of-type(2) { animation-delay: .55s; left: 40%; }
+.gauge-dot .trail:nth-of-type(3) { animation-delay: 1.1s; left: 60%; }
+@keyframes trail { from { opacity: .9; transform: translateY(0) scale(.6); } to { opacity: 0; transform: translateY(-34px) scale(1.3); } }
+
+/* sonar badge */
+.status { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 6px 14px 6px 12px; border-radius: 999px; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #d9fff6; background: rgba(4, 40, 70, .5); border: 1px solid rgba(94,242,214,.45); backdrop-filter: blur(6px); }
+.ping { position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.ping::before, .ping::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--accent); animation: sonar 2.4s cubic-bezier(.2,.6,.3,1) infinite; }
+.ping::after { animation-delay: 1.2s; }
+@keyframes sonar { from { transform: scale(1); opacity: .9; } to { transform: scale(4.2); opacity: 0; } }
+.hero-inner > .status { animation-delay: .05s; }
+
+/* skills network */
+.net { position: relative; margin: 0 0 26px; border-radius: 22px; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, rgba(40, 20, 90, .35), rgba(1, 6, 14, .25) 70%); border: 1px solid rgba(160,140,255,.22); }
+#net { display: block; width: 100%; height: 620px; cursor: grab; touch-action: none; }
+#net.dragging { cursor: grabbing; }
+.net-hint { position: absolute; left: 18px; bottom: 12px; margin: 0; font-size: .78rem; color: var(--muted); pointer-events: none; }
+@media (max-width: 720px) { #net { height: 440px; } .net-hint { position: static; padding: 0 16px 12px; } }
+
+/* tool current */
+.current { display: grid; gap: 12px; margin: 0 0 30px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.lane { overflow: hidden; }
+.flow { display: flex; gap: 12px; width: max-content; animation: flow 46s linear infinite; }
+.lane.rev .flow { animation-direction: reverse; animation-duration: 52s; }
+.current:hover .flow { animation-play-state: paused; }
+.flow span { white-space: nowrap; font-size: .88rem; padding: 8px 16px; border-radius: 999px; color: #e6f7ff; background: rgba(94,242,214,.08); border: 1px solid rgba(94,242,214,.28); }
+.flow span::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); vertical-align: middle; }
+@keyframes flow { to { transform: translateX(-50%); } }
+
+/* anchor-rope timeline */
+.rope-line { position: relative; display: grid; gap: 22px; max-width: 920px; padding-left: 64px; margin-bottom: 26px; }
+.rope { position: absolute; left: 20px; top: 0; bottom: 40px; width: 8px; border-radius: 4px; background: repeating-linear-gradient(-55deg, #c9b37e 0 5px, #8d7546 5px 8px, #e3d3a5 8px 11px); box-shadow: inset -2px 0 3px rgba(0,0,0,.35), 0 0 12px rgba(0,0,0,.3); }
+.rope .anchor { position: absolute; left: 50%; bottom: -44px; width: 40px; margin-left: -20px; color: #9fb3c2; filter: drop-shadow(0 3px 4px rgba(0,0,0,.5)); }
+.lantern { position: absolute; left: 50%; top: 0; width: 18px; height: 24px; margin: -12px 0 0 -9px; border-radius: 6px 6px 8px 8px; background: radial-gradient(circle at 50% 55%, #fff6c8, #ffd166 45%, #c98a12 80%); box-shadow: 0 0 18px 6px rgba(255,209,102,.45), 0 0 60px 20px rgba(255,209,102,.15); transition: top .25s linear; }
+.lantern::before { content: ""; position: absolute; left: 50%; top: -7px; width: 10px; height: 7px; margin-left: -5px; border: 2px solid #8d7546; border-bottom: 0; border-radius: 6px 6px 0 0; }
+.knot::before { content: ""; position: absolute; left: -50px; top: 26px; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #efe0b5, #8d7546); box-shadow: 0 2px 5px rgba(0,0,0,.45); }
+.knot::after { content: ""; position: absolute; left: -30px; top: 35px; width: 30px; height: 2px; background: linear-gradient(90deg, #c9b37e, rgba(201,179,126,0)); }
+@media (max-width: 720px) { .rope-line { padding-left: 44px; } .rope { left: 12px; } .knot::before { left: -38px; } .knot::after { left: -20px; width: 20px; } }
+
+/* lifebuoy */
+#buoy { position: fixed; right: 22px; bottom: 22px; z-index: 8; width: 58px; height: 58px; opacity: 0; translate: 0 30px; pointer-events: none; transition: opacity .4s, translate .5s cubic-bezier(.2,.7,.2,1); filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); }
+#buoy.on { opacity: 1; translate: 0 0; pointer-events: auto; }
+#buoy svg { width: 100%; height: 100%; animation: buoy 3.2s ease-in-out infinite; }
+#buoy:hover svg { animation-duration: 1.2s; }
+@keyframes buoy { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-7px) rotate(6deg); } }
+@media (max-width: 720px) { #buoy { right: 14px; bottom: 14px; width: 50px; height: 50px; } }
+
+/* project images and takeaways */
+.has-shot { overflow: hidden; }
+.shot { display: block; width: calc(100% + 48px); margin: -22px -24px 16px; max-width: none; height: 170px; object-fit: cover; object-position: 50% 0; border-bottom: 1px solid var(--card-line); }
+.learned { margin-top: 12px !important; padding: 10px 12px; border-radius: 10px; font-size: .88rem; font-style: italic; color: #cfe6f2 !important; background: rgba(94,242,214,.06); border-left: 2px solid var(--accent); }
+.learned b { display: block; font-style: normal; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }

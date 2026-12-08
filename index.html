@@ -226,6 +226,7 @@
  </svg>
 
 <div id="sea" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
 <div id="rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <!-- the guide -->
@@ -233,7 +234,7 @@
 
 <!-- depth gauge -->
 <aside id="gauge" aria-label="Current depth">
-  <div class="gauge-track"><div class="gauge-fill"></div><div class="gauge-dot"></div></div>
+  <div class="gauge-track"><div class="gauge-fill"></div><div class="gauge-dot"><svg class="sub" viewBox="0 0 64 34" aria-hidden="true"><defs><linearGradient id="subG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset=".45" stop-color="#ffc83d"/><stop offset="1" stop-color="#c98a12"/></linearGradient></defs><g class="prop"><ellipse cx="6" cy="19" rx="2" ry="7" fill="#9fb3c2"/></g><path d="M9 19 L14 14 L14 24 Z" fill="#c98a12"/><rect x="12" y="11" width="44" height="16" rx="8" fill="url(#subG)"/><path d="M28 11 V5 Q28 3 30 3 H38 Q40 3 40 5 V11 Z" fill="#e6a91f"/><rect x="33" y="0" width="1.6" height="4" fill="#9fb3c2"/><circle cx="24" cy="19" r="3" fill="#0d3b5a" stroke="#fff3c4" stroke-width="1.2"/><circle cx="34" cy="19" r="3" fill="#0d3b5a" stroke="#fff3c4" stroke-width="1.2"/><circle cx="44" cy="19" r="3" fill="#0d3b5a" stroke="#fff3c4" stroke-width="1.2"/><path d="M16 14 Q30 12 52 14" stroke="#fff" stroke-opacity=".55" stroke-width="1.4" fill="none"/></svg><i class="trail"></i><i class="trail"></i><i class="trail"></i></div></div>
   <div class="gauge-read"><span id="depth">0</span> m</div>
   <div class="gauge-zone" id="zone">Surface</div>
 </aside>
@@ -263,6 +264,7 @@
     <div class="sun"></div>
   </div>
   <div class="hero-inner">
+    <p class="status"><span class="ping"></span>Open to opportunities</p>
     <p class="eyebrow">Machine Learning · Data Analysis · Web Development</p>
     <h1><span class="w" style="--i:0">Moumita</span> <span class="w" style="--i:1">Heena</span><br><span class="w" style="--i:2">Haque</span> <em class="w" style="--i:3">Sunayna</em></h1>
     <p class="lead">I work across machine learning, data analysis and software development. I build and test models carefully, turn large and messy data into clear, usable findings, and develop full-stack web applications. Having taught more than 3,500 students, I can explain technical work clearly to any audience.</p>
@@ -350,13 +352,13 @@
   <div class="life" aria-hidden="true"><svg class="cr float glow" viewBox="0 0 80 140" style="right:2%;top:30%;--d:12s;width:64px"><use href="#jelly"/></svg><svg class="cr swim r slow big" viewBox="0 0 150 110" style="top:88%;--d:80s;--delay:-50s;width:120px"><use href="#angler"/></svg></div>
   <header class="zone-head reveal"><span class="depth-tag">3,000 m · Abyssal zone</span><h2>Projects &amp; ongoing research</h2></header>
   <div class="grid two">
-    <article class="card glow reveal"><span class="tag">Medical imaging</span><h3>Polyp Segmentation with Calibrated Uncertainty</h3><p>U-Net versus attention U-Net on colonoscopy images at an equal parameter budget, with a near-duplicate-aware split and Monte Carlo dropout uncertainty. Dice 0.82 on held-out images; pixel uncertainty flags errors with AUROC 0.90; temperature scaling halves calibration error.</p><a class="more" href="https://github.com/sunayna-h/polyp-segmentation-uncertainty" target="_blank" rel="noopener">View code →</a></article>
+    <article class="card glow reveal has-shot"><img class="shot" src="assets/polyp.jpg" alt="Colonoscopy images with ground-truth masks, U-Net and attention U-Net predictions, and the model uncertainty map" loading="lazy"><span class="tag">Medical imaging</span><h3>Polyp Segmentation with Calibrated Uncertainty</h3><p>U-Net versus attention U-Net on colonoscopy images at an equal parameter budget, with a near-duplicate-aware split and Monte Carlo dropout uncertainty. Dice 0.82 on held-out images; pixel uncertainty flags errors with AUROC 0.90; temperature scaling halves calibration error.</p><p class="learned"><b>What I learned</b> A controlled comparison can overturn a popular assumption: at the same size, the attention gates did not help.</p><a class="more" href="https://github.com/sunayna-h/polyp-segmentation-uncertainty" target="_blank" rel="noopener">View code →</a></article>
     <article class="card glow reveal"><span class="tag">Ongoing</span><h3>Where Help Is Needed First</h3><p>Uncertainty-aware change detection for rapid damage triage after disasters and conflict.</p></article>
     <article class="card glow reveal"><span class="tag">Ongoing</span><h3>Pollution Fingerprints from Orbit</h3><p>Detecting unregistered industry in residential areas for evidence-based compliance rating.</p></article>
     <article class="card glow reveal"><span class="tag">Ongoing</span><h3>Urban Waste Heat in Dhaka</h3><p>Recovery potential from multi-temporal thermal observation and urban morphology.</p></article>
-    <article class="card reveal"><span class="tag">Full-stack</span><h3>FinAssist</h3><p>Personal-finance assistant built with React, Node.js, Express and MongoDB.</p><a class="more" href="https://github.com/sunayna-h/FinAssist2" target="_blank" rel="noopener">View code →</a></article>
-    <article class="card reveal"><span class="tag">Team project · applied AI</span><h3>Employee Management System</h3><p>Built the task module, where Google Gemini reads an uploaded project document and drafts tasks for a manager to review.</p><a class="more" href="https://github.com/sunayna-h/employee_management" target="_blank" rel="noopener">View code →</a></article>
-    <article class="card reveal"><span class="tag">Web</span><h3>Cycle-Tracking Web App</h3><p>Health-tracking web application built with PHP and MySQL.</p></article>
+    <article class="card reveal"><span class="tag">Full-stack</span><h3>FinAssist</h3><p>Personal-finance assistant built with React, Node.js, Express and MongoDB.</p><p class="learned"><b>What I learned</b> Designing the data model and REST API first makes the front end far easier to grow.</p><a class="more" href="https://github.com/sunayna-h/FinAssist2" target="_blank" rel="noopener">View code →</a></article>
+    <article class="card reveal"><span class="tag">Team project · applied AI</span><h3>Employee Management System</h3><p>Built the task module, where Google Gemini reads an uploaded project document and drafts tasks for a manager to review.</p><p class="learned"><b>What I learned</b> AI output is most useful as a draft: a person reviews it before anything is assigned.</p><a class="more" href="https://github.com/sunayna-h/employee_management" target="_blank" rel="noopener">View code →</a></article>
+    <article class="card reveal"><span class="tag">Web</span><h3>Cycle-Tracking Web App</h3><p>Health-tracking web application built with PHP and MySQL.</p><p class="learned"><b>What I learned</b> Relational schema design and validating every input on the server.</p></article>
   </div>
 </section>
 
@@ -364,21 +366,31 @@
 <section id="skills" class="zone" data-depth="6000" data-zone="Hadal zone">
   <div class="life" aria-hidden="true"><svg class="cr float glow" viewBox="0 0 80 140" style="left:4%;top:70%;--d:9s;width:48px"><use href="#jelly"/></svg><svg class="cr float glow" viewBox="0 0 80 140" style="right:3%;top:12%;--d:13s;width:58px"><use href="#jelly"/></svg></div>
   <header class="zone-head reveal"><span class="depth-tag">6,000 m · Hadal zone</span><h2>Skills</h2></header>
+  <div class="net reveal"><canvas id="net" aria-label="Network of skills, tools and the projects that use them" role="img"></canvas><p class="net-hint">Hover a light to see what it connects to · click to pin · drag to rearrange</p></div>
+  <div class="current" aria-label="Tools I use">
+    <div class="lane"><div class="flow"><span>Python</span><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>XGBoost</span><span>NumPy</span><span>pandas</span><span>SHAP</span><span>Jupyter</span><span>Google Earth Engine</span><span>QGIS</span><span>GDAL</span><span>Python</span><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>XGBoost</span><span>NumPy</span><span>pandas</span><span>SHAP</span><span>Jupyter</span><span>Google Earth Engine</span><span>QGIS</span><span>GDAL</span></div></div>
+    <div class="lane rev"><div class="flow"><span>JavaScript</span><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>PHP</span><span>MySQL</span><span>HTML &amp; CSS</span><span>Git</span><span>GitHub</span><span>LaTeX</span><span>Vercel</span><span>JavaScript</span><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>PHP</span><span>MySQL</span><span>HTML &amp; CSS</span><span>Git</span><span>GitHub</span><span>LaTeX</span><span>Vercel</span></div></div>
+  </div>
   <div class="skills">
     <div class="skill-group reveal"><h3>Deep learning</h3><ul class="chips"><li>U-Net</li><li>Attention U-Net</li><li>Residual U-Net</li><li>UNet++</li><li>DeepLabv3+</li><li>EfficientNet</li><li>ConvNeXt-U-Net</li><li>ResNet</li><li>Vision Transformer</li><li>Hybrid Transformer–CNN</li><li>LSTM with attention</li><li>Bayesian NN</li><li>TabNet</li><li>MLP / ANN</li></ul></div>
     <div class="skill-group reveal"><h3>Machine learning &amp; hybrids</h3><ul class="chips"><li>XGBoost</li><li>LightGBM</li><li>Gradient boosting</li><li>Random forest</li><li>SVM</li><li>k-NN</li><li>Linear &amp; ridge regression</li><li>Model fusion &amp; stacking</li><li>U-Net + BNN + boosting hybrid</li></ul></div>
     <div class="skill-group reveal"><h3>Analysis</h3><ul class="chips"><li>SHAP</li><li>Ablation studies</li><li>Uncertainty calibration</li><li>Getis–Ord Gi*</li><li>Mann–Kendall</li><li>Statistical testing</li><li>Split-window retrieval</li><li>Leakage audits</li></ul></div>
     <div class="skill-group reveal"><h3>Frameworks &amp; data</h3><ul class="chips"><li>PyTorch</li><li>TensorFlow / Keras</li><li>scikit-learn</li><li>NumPy</li><li>pandas</li><li>xarray</li><li>rasterio</li><li>GDAL</li><li>Google Earth Engine</li><li>QGIS</li><li>ArcGIS</li></ul></div>
     <div class="skill-group reveal"><h3>Programming &amp; web</h3><ul class="chips"><li>Python</li><li>C</li><li>C++</li><li>Java</li><li>JavaScript</li><li>HTML / CSS</li><li>SQL (MySQL)</li><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>PHP</li></ul></div>
-    <div class="skill-group reveal"><h3>Tools</h3><ul class="chips"><li>Git &amp; GitHub</li><li>Jupyter</li><li>VS Code</li><li>LaTeX</li><li>Netlify</li></ul></div>
+    <div class="skill-group reveal"><h3>Tools</h3><ul class="chips"><li>Git &amp; GitHub</li><li>Jupyter</li><li>VS Code</li><li>LaTeX</li><li>Vercel</li></ul></div>
   </div>
 </section>
 
 <!-- EXPERIENCE & LANGUAGES -->
 <section id="experience" class="zone" data-depth="8500" data-zone="Trench">
   <header class="zone-head reveal"><span class="depth-tag">8,500 m · The trench</span><h2>Experience &amp; languages</h2></header>
+  <div class="rope-line">
+    <div class="rope" aria-hidden="true"><div class="lantern"></div><div class="anchor"><svg viewBox="0 0 40 46"><circle cx="20" cy="6" r="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 10 V42 M9 17 H31 M4 28 Q6 42 20 42 Q34 42 36 28 M4 28 L1 33 M4 28 L9 31 M36 28 L39 33 M36 28 L31 31" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div></div>
+    <article class="card knot reveal"><div class="when">2026 · Independent project</div><h3>Polyp Segmentation with Calibrated Uncertainty</h3><p>Trained and compared U-Net and attention U-Net on colonoscopy images at an equal parameter budget, with a duplicate-aware split and Monte Carlo dropout uncertainty. Dice 0.82 on held-out images.</p></article>
+    <article class="card knot reveal"><div class="when">Fall 2025 – Present</div><h3>Undergraduate Researcher</h3><p class="where">Department of CSE, BRAC University</p><p>Deep learning for satellite imagery: 30&nbsp;m urban heat mapping of Dhaka, a 21-model comparison at one parameter budget, uncertainty and explainability. Co-author of a journal manuscript.</p></article>
+    <article class="card knot reveal"><div class="when">Apr 2021 – Present</div><h3>Senior Instructor</h3><p class="where">St. John’s Tutorial, Dhaka</p><p>IELTS, TOEFL and spoken English. Taught more than 3,500 students; design curricula and assessments, and train new instructors.</p></article>
+  </div>
   <div class="grid two">
-    <article class="card reveal"><div class="when">Apr 2021 – Present</div><h3>Senior Instructor</h3><p class="where">St. John’s Tutorial, Dhaka</p><p>IELTS, TOEFL and spoken English. Taught more than 3,500 students; design curricula and assessments, and train new instructors.</p></article>
     <article class="card reveal"><h3>Languages</h3>
       <ul class="langs">
         <li><b>Bangla</b><span class="bar"><i style="--w:100%"></i></span><small>Native</small></li>
@@ -421,6 +433,7 @@
 
 </main>
 
+<a id="buoy" href="#surface" aria-label="Back to the surface"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="21" fill="none" stroke="#f4f1ea" stroke-width="11"/><circle cx="30" cy="30" r="21" fill="none" stroke="#e5484d" stroke-width="11" stroke-dasharray="16.5 16.5" transform="rotate(-8 30 30)"/><circle cx="30" cy="30" r="26.5" fill="none" stroke="#c8b98f" stroke-width="1.4" stroke-dasharray="3 5"/><path d="M20 31 L30 21 L40 31" fill="none" stroke="#0b2a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <script src="script.js"></script>
 </body>
 </html>
