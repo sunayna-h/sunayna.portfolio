@@ -45,6 +45,8 @@
    <feBlend in="t" in2="d" mode="multiply"/>
   </filter>
   <radialGradient id="rockG" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#55606a"/><stop offset="1" stop-color="#111820"/></radialGradient>
+<filter id="vol" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/><feDiffuseLighting in="b" surfaceScale="4.6" diffuseConstant="1.1" lighting-color="#ffffff" result="d"><feDistantLight azimuth="255" elevation="44"/></feDiffuseLighting><feSpecularLighting in="b" surfaceScale="4.6" specularConstant=".85" specularExponent="24" lighting-color="#fff4d6" result="s"><feDistantLight azimuth="255" elevation="40"/></feSpecularLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1=".95" k2=".16" result="lit"/><feComposite in="s" in2="SourceAlpha" operator="in" result="sp"/><feComposite in="lit" in2="sp" operator="arithmetic" k2="1" k3=".6" result="o"/><feComposite in="o" in2="SourceAlpha" operator="in"/></filter>
+<filter id="volL" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/><feDiffuseLighting in="b" surfaceScale="8" diffuseConstant="1.1" lighting-color="#ffffff" result="d"><feDistantLight azimuth="255" elevation="44"/></feDiffuseLighting><feSpecularLighting in="b" surfaceScale="8" specularConstant=".8" specularExponent="26" lighting-color="#fff4d6" result="s"><feDistantLight azimuth="255" elevation="40"/></feSpecularLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1=".95" k2=".16" result="lit"/><feComposite in="s" in2="SourceAlpha" operator="in" result="sp"/><feComposite in="lit" in2="sp" operator="arithmetic" k2="1" k3=".6" result="o"/><feComposite in="o" in2="SourceAlpha" operator="in"/></filter>
 <filter id="lfSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
   <filter id="lfTex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.15"/><feComposite in2="SourceGraphic" operator="in"/></filter>
   <linearGradient id="clownG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2620c"/><stop offset=".55" stop-color="#ff8a2a"/><stop offset="1" stop-color="#ffb164"/></linearGradient>
@@ -251,7 +253,7 @@
 
 <!-- SURFACE -->
 <section id="surface" class="zone hero" data-depth="0">
-  <div class="life" aria-hidden="true"><svg class="cr swim r" viewBox="0 0 100 56" style="top:84%;--d:26s;--delay:-4s;width:70px"><use href="#clown"/></svg><svg class="cr swim r" viewBox="0 0 100 56" style="top:89%;--d:26s;--delay:-6s;width:56px"><use href="#clown"/></svg><svg class="cr swim r" viewBox="0 0 100 56" style="top:93%;--d:26s;--delay:-5s;width:62px"><use href="#clown"/></svg><svg class="cr swim l" viewBox="0 0 100 60" style="top:96%;--d:32s;--delay:-12s;width:84px"><use href="#tang"/></svg><svg class="cr swim r slow" viewBox="0 0 140 100" style="top:76%;--d:60s;--delay:-20s;width:150px"><use href="#turtle"/></svg><svg class="cr swim l school" viewBox="0 0 400 200" style="top:6%;--d:40s;--delay:-14s;width:420px"><use href="#school"/></svg></div>
+  <div class="life" aria-hidden="true"><svg class="cr swim r" viewBox="0 0 100 56" style="top:84%;--d:26s;--delay:-4s;width:70px"><use href="#clown"/></svg><svg class="cr swim r" viewBox="0 0 100 56" style="top:89%;--d:26s;--delay:-6s;width:56px"><use href="#clown"/></svg><svg class="cr swim r" viewBox="0 0 100 56" style="top:93%;--d:26s;--delay:-5s;width:62px"><use href="#clown"/></svg><svg class="cr swim l" viewBox="0 0 100 60" style="top:96%;--d:32s;--delay:-12s;width:84px"><use href="#tang"/></svg><svg class="cr swim r slow big" viewBox="0 0 140 100" style="top:76%;--d:60s;--delay:-20s;width:150px"><use href="#turtle"/></svg><svg class="cr swim l school" viewBox="0 0 400 200" style="top:6%;--d:40s;--delay:-14s;width:420px"><use href="#school"/></svg></div>
   <div class="surface" aria-hidden="true">
     <div class="sheet">
       <svg class="tex rip"><rect width="100%" height="100%" filter="url(#rippleF)"/></svg>
@@ -283,7 +285,7 @@
 
 <!-- SUNLIGHT ZONE -->
 <section id="interests" class="zone" data-depth="200" data-zone="Sunlight zone">
-  <div class="life" aria-hidden="true"><svg class="cr swim l slow" viewBox="0 0 320 120" style="top:8%;--d:46s;--delay:-10s;width:340px"><use href="#shark"/></svg><svg class="cr swim r school" viewBox="0 0 400 200" style="top:48%;--d:34s;--delay:-6s;width:520px"><use href="#school"/></svg><svg class="cr swim r" viewBox="0 0 100 60" style="top:88%;--d:30s;--delay:-3s;width:76px"><use href="#tang"/></svg><svg class="cr swim r" viewBox="0 0 100 60" style="top:92%;--d:30s;--delay:-5s;width:60px"><use href="#tang"/></svg></div>
+  <div class="life" aria-hidden="true"><svg class="cr swim l slow big" viewBox="0 0 320 120" style="top:8%;--d:46s;--delay:-10s;width:340px"><use href="#shark"/></svg><svg class="cr swim r school" viewBox="0 0 400 200" style="top:48%;--d:34s;--delay:-6s;width:520px"><use href="#school"/></svg><svg class="cr swim r" viewBox="0 0 100 60" style="top:88%;--d:30s;--delay:-3s;width:76px"><use href="#tang"/></svg><svg class="cr swim r" viewBox="0 0 100 60" style="top:92%;--d:30s;--delay:-5s;width:60px"><use href="#tang"/></svg></div>
   <header class="zone-head reveal"><span class="depth-tag">200 m · Sunlight zone</span><h2>What I want to explore</h2></header>
   <div class="grid three">
     <article class="card reveal"><div class="ico">✦</div><h3>Methodological novelty</h3><p>Developing new models rather than only applying existing ones, with architectures and training strategies that move the field forward where current models fall short.</p></article>
@@ -316,7 +318,7 @@
 
 <!-- RESEARCH -->
 <section id="research" class="zone" data-depth="1500" data-zone="Midnight zone">
-  <div class="life" aria-hidden="true"><svg class="cr swim l slow" viewBox="0 0 150 110" style="top:46%;--d:70s;--delay:-30s;width:150px"><use href="#angler"/></svg><svg class="cr float glow" viewBox="0 0 80 140" style="left:5%;top:82%;--d:10s;width:52px"><use href="#jelly"/></svg></div>
+  <div class="life" aria-hidden="true"><svg class="cr swim l slow big" viewBox="0 0 150 110" style="top:46%;--d:70s;--delay:-30s;width:150px"><use href="#angler"/></svg><svg class="cr float glow" viewBox="0 0 80 140" style="left:5%;top:82%;--d:10s;width:52px"><use href="#jelly"/></svg></div>
   <header class="zone-head reveal"><span class="depth-tag">1,500 m · Midnight zone</span><h2>Research</h2>
     <p class="sub reveal">Undergraduate Researcher, Department of CSE, BRAC University · Fall 2025 – Present</p></header>
 
@@ -345,7 +347,7 @@
 
 <!-- PROJECTS -->
 <section id="projects" class="zone" data-depth="3000" data-zone="Abyssal zone">
-  <div class="life" aria-hidden="true"><svg class="cr float glow" viewBox="0 0 80 140" style="right:2%;top:30%;--d:12s;width:64px"><use href="#jelly"/></svg><svg class="cr swim r slow" viewBox="0 0 150 110" style="top:88%;--d:80s;--delay:-50s;width:120px"><use href="#angler"/></svg></div>
+  <div class="life" aria-hidden="true"><svg class="cr float glow" viewBox="0 0 80 140" style="right:2%;top:30%;--d:12s;width:64px"><use href="#jelly"/></svg><svg class="cr swim r slow big" viewBox="0 0 150 110" style="top:88%;--d:80s;--delay:-50s;width:120px"><use href="#angler"/></svg></div>
   <header class="zone-head reveal"><span class="depth-tag">3,000 m · Abyssal zone</span><h2>Projects &amp; ongoing research</h2></header>
   <div class="grid two">
     <article class="card glow reveal"><span class="tag">Medical imaging</span><h3>Polyp Segmentation with Calibrated Uncertainty</h3><p>U-Net versus attention U-Net on colonoscopy images at an equal parameter budget, with a near-duplicate-aware split and Monte Carlo dropout uncertainty. Dice 0.82 on held-out images; pixel uncertainty flags errors with AUROC 0.90; temperature scaling halves calibration error.</p><a class="more" href="https://github.com/sunayna-h/polyp-segmentation-uncertainty" target="_blank" rel="noopener">View code →</a></article>
@@ -390,7 +392,7 @@
 
 <!-- SEA FLOOR -->
 <section id="contact" class="zone floor" data-depth="10935" data-zone="Sea floor">
-  <div class="life" aria-hidden="true"><svg class="cr still" viewBox="0 0 60 60" style="left:22%;bottom:40px;width:46px;transform:rotate(18deg)"><use href="#starfish"/></svg><svg class="cr still" viewBox="0 0 60 54" style="left:34%;bottom:30px;width:40px"><use href="#shell"/></svg><svg class="cr still" viewBox="0 0 60 60" style="right:24%;bottom:56px;width:38px;transform:rotate(-12deg)"><use href="#starfish"/></svg><svg class="cr still" viewBox="0 0 60 54" style="right:14%;bottom:36px;width:34px;transform:rotate(14deg)"><use href="#shell"/></svg><svg class="cr still" viewBox="0 0 60 60" style="left:52%;bottom:24px;width:30px;transform:rotate(40deg)"><use href="#starfish"/></svg><svg class="cr swim l slow" viewBox="0 0 150 110" style="top:34%;--d:90s;--delay:-20s;width:110px"><use href="#angler"/></svg></div>
+  <div class="life" aria-hidden="true"><svg class="cr still" viewBox="0 0 60 60" style="left:22%;bottom:40px;width:46px;transform:rotate(18deg)"><use href="#starfish"/></svg><svg class="cr still" viewBox="0 0 60 54" style="left:34%;bottom:30px;width:40px"><use href="#shell"/></svg><svg class="cr still" viewBox="0 0 60 60" style="right:24%;bottom:56px;width:38px;transform:rotate(-12deg)"><use href="#starfish"/></svg><svg class="cr still" viewBox="0 0 60 54" style="right:14%;bottom:36px;width:34px;transform:rotate(14deg)"><use href="#shell"/></svg><svg class="cr still" viewBox="0 0 60 60" style="left:52%;bottom:24px;width:30px;transform:rotate(40deg)"><use href="#starfish"/></svg><svg class="cr swim l slow big" viewBox="0 0 150 110" style="top:34%;--d:90s;--delay:-20s;width:110px"><use href="#angler"/></svg></div>
   <header class="zone-head reveal"><span class="depth-tag">10,935 m · Challenger Deep</span><h2>You reached the bottom</h2></header>
   <div class="treasure reveal">
     <p>Thank you for diving this far. I am always happy to talk about research, collaboration or a good dataset.</p>

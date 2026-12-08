@@ -145,11 +145,20 @@ h4 { font-size: 1.05rem; }
 footer { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: .8rem; color: var(--muted); }
 
 /* ---------- sea life ---------- */
-.life { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
-.cr { position: absolute; display: block; height: auto; overflow: visible; }
-.swim { --dist: calc(100vw + 760px); animation: swimR var(--d) linear infinite; animation-delay: var(--delay); }
+/* clip sideways only, so creatures can cross section edges instead of being cut off */
+.life { position: absolute; inset: 0; overflow: hidden; overflow: clip visible; pointer-events: none; z-index: -1; }
+.cr { position: absolute; display: block; height: auto; overflow: visible; --haze: saturate(1); filter: var(--haze); }
+/* 3D volume: bodies are lit from above, with shaded bellies and a specular sheen */
+.cr.swim { filter: url(#vol) var(--haze); }
+.cr.swim.big { filter: url(#volL) var(--haze); }
+.swim { --dist: calc(100vw + 760px); animation: swimR var(--d) linear var(--delay, 0s) infinite; }
 .swim.r { left: -380px; }
 .swim.l { left: calc(100% + 20px); animation-name: swimL; }
+/* the body turns slightly from side to side as it swims */
+.swim > use { transform-box: fill-box; transform-origin: 50% 50%; animation: yaw 2.8s ease-in-out var(--delay, 0s) infinite alternate; }
+.swim.slow > use { animation-duration: 4.6s; }
+.swim.school > use { animation: none; }
+@keyframes yaw { from { transform: scale(.94, 1) skewY(-2deg); } to { transform: scale(1, 1.02) skewY(1.5deg); } }
 @keyframes swimR {
   0% { transform: translate(0,0); } 25% { transform: translate(calc(var(--dist) * .25), -14px); }
   50% { transform: translate(calc(var(--dist) * .5), 0); } 75% { transform: translate(calc(var(--dist) * .75), 12px); }
@@ -169,8 +178,8 @@ footer { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center
 .cr.glow { filter: drop-shadow(0 0 10px rgba(190,140,255,.65)) drop-shadow(0 0 22px rgba(94,242,214,.25)); }
 .lure { transform-box: fill-box; transform-origin: center; animation: pulse 2s ease-in-out infinite; }
 /* water haze: colour fades and edges soften with depth */
-#surface .cr { filter: saturate(.9) blur(.2px); opacity: .92; }
-#interests .cr { filter: saturate(.75) brightness(.9) blur(.4px); opacity: .85; }
+#surface .cr { --haze: saturate(.95); opacity: .95; }
+#interests .cr { --haze: saturate(.8) brightness(.92) blur(.3px); opacity: .88; }
 #education .cr:not(.glow) { opacity: .75; }
 .floor .cr.still { filter: saturate(.55) brightness(.62) drop-shadow(0 5px 4px rgba(0,0,0,.7)); }
 
