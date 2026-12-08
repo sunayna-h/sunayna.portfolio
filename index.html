@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moumita Heena Haque Sunayna · Machine Learning, Data &amp; Web Development</title>
+<meta name="description" content="Moumita Heena Haque Sunayna: machine learning, data analysis and full-stack web development. Computer Science and Engineering, BRAC University.">
+<meta name="author" content="Moumita Heena Haque Sunayna">
+<meta property="og:title" content="Moumita Heena Haque Sunayna · Machine Learning, Data &amp; Web Development">
+<meta property="og:description" content="Machine learning, computer vision, data analysis and full-stack web applications. BRAC University.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a5c80">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2335c3c9'/%3E%3Cstop offset='1' stop-color='%23063a5c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M8 26c8-6 16 6 24 0s16 6 24 0' stroke='%23fff3c4' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ctext x='32' y='52' font-family='Georgia' font-size='22' text-anchor='middle' fill='white'%3EMS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <radialGradient id="lureG"><stop offset="0" stop-color="#fffbd1"/><stop offset=".4" stop-color="#b8ffef"/><stop offset="1" stop-color="#5ef2d6" stop-opacity="0"/></radialGradient>
+  <linearGradient id="starG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a6b"/><stop offset="1" stop-color="#e8505b"/></linearGradient>
+  <linearGradient id="shellG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3d3"/><stop offset="1" stop-color="#f7a6b8"/></linearGradient>
+  <filter id="rippleF" x="0" y="0" width="100%" height="100%">
+   <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.016" numOctaves="3" seed="4"/>
+   <feColorMatrix values="0 0 0 0 .86  0 0 0 0 .97  0 0 0 0 1  3.2 0 0 0 -1.35"/>
+  </filter>
+  <filter id="causticF" x="0" y="0" width="100%" height="100%">
+   <feTurbulence type="turbulence" baseFrequency="0.009 0.022" numOctaves="2" seed="9"/>
+   <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -7 0 0 0 1.1"/>
+   <feGaussianBlur stdDeviation=".8"/>
+  </filter>
+  <filter id="sandF" x="0" y="0" width="100%" height="100%">
+   <feTurbulence type="fractalNoise" baseFrequency="0.006 0.035" numOctaves="5" seed="12" result="n"/>
+   <feDiffuseLighting in="n" surfaceScale="7" diffuseConstant="1.1" lighting-color="#d8c7a0">
+    <feDistantLight azimuth="250" elevation="32"/>
+   </feDiffuseLighting>
+  </filter>
+  <filter id="rockF" x="-20%" y="-20%" width="140%" height="140%">
+   <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="5" result="n"/>
+   <feDisplacementMap in="SourceGraphic" in2="n" scale="26" result="d"/>
+   <feDiffuseLighting in="n" surfaceScale="4" lighting-color="#c7d0d2" result="l"><feDistantLight azimuth="250" elevation="40"/></feDiffuseLighting>
+   <feComposite in="l" in2="d" operator="in" result="t"/>
+   <feBlend in="t" in2="d" mode="multiply"/>
+  </filter>
+  <radialGradient id="rockG" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#55606a"/><stop offset="1" stop-color="#111820"/></radialGradient>
+<filter id="lfSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+  <filter id="lfTex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.15"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <linearGradient id="clownG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2620c"/><stop offset=".55" stop-color="#ff8a2a"/><stop offset="1" stop-color="#ffb164"/></linearGradient>
+  <linearGradient id="tangG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173f9e"/><stop offset=".6" stop-color="#2f6fe0"/><stop offset="1" stop-color="#5d95f2"/></linearGradient>
+  <linearGradient id="sardG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#28536a"/><stop offset=".45" stop-color="#7ea7b8"/><stop offset=".55" stop-color="#e8f3f6"/><stop offset="1" stop-color="#c9d9df"/></linearGradient>
+  <linearGradient id="sharkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f5463"/><stop offset=".5" stop-color="#7d93a2"/><stop offset=".62" stop-color="#dde7ec"/><stop offset="1" stop-color="#f1f5f7"/></linearGradient>
+  <radialGradient id="jellyG" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#fff0fb" stop-opacity=".75"/><stop offset=".55" stop-color="#e2b8ff" stop-opacity=".35"/><stop offset="1" stop-color="#a98cff" stop-opacity=".12"/></radialGradient>
+  <radialGradient id="shellTG" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#9a7a3e"/><stop offset=".7" stop-color="#5e4a24"/><stop offset="1" stop-color="#3a2c16"/></radialGradient>
+
+
+ </defs>
+<defs><clipPath id="lcClown"><path d="M14 28 C20 14 40 8 60 9 C78 10 92 18 97 27 C93 37 80 46 60 47 C40 48 20 42 14 28 Z"/></clipPath><clipPath id="lcTang"><path d="M18 30 C24 10 52 2 74 8 C86 12 94 22 96 30 C94 38 86 48 74 52 C52 58 24 50 18 30 Z"/></clipPath><clipPath id="lcSard"><path d="M4 12 C14 5 34 4 50 8 C56 10 59 12 60 13 C58 15 54 17 48 18 C32 21 14 20 4 12 Z"/></clipPath><clipPath id="lcShark"><path d="M16 60 C60 30 170 22 252 44 C282 52 304 58 318 62 C304 68 282 76 252 82 C170 100 60 92 16 60 Z"/></clipPath></defs>
+<symbol id="clown" viewBox="0 0 100 56">
+<g class="ftail"><path d="M16 28 L2.0 12.0 L6.0 20.0 L4.0 28.0 L6.0 36.0 L2.0 45.0 Z" fill="#ff8a2a" fill-opacity="0.75"/><g stroke="#ffffff" stroke-opacity=".35" stroke-width=".5"><path d="M16 28 L2.0 12.0"/><path d="M16 28 L4.0 16.0"/><path d="M16 28 L6.0 20.0"/><path d="M16 28 L5.0 24.0"/><path d="M16 28 L4.0 28.0"/><path d="M16 28 L5.0 32.0"/><path d="M16 28 L6.0 36.0"/><path d="M16 28 L4.0 40.5"/><path d="M16 28 L2.0 45.0"/></g></g>
+<path d="M50 10 L40.0 2.0 L52.0 0.0 L66.0 3.0 L74.0 9.0 Z" fill="#ff8a2a" fill-opacity="0.7"/><g stroke="#ffffff" stroke-opacity=".35" stroke-width=".5"><path d="M50 10 L40.0 2.0"/><path d="M50 10 L44.5 1.2"/><path d="M50 10 L49.0 0.5"/><path d="M50 10 L53.8 0.4"/><path d="M50 10 L59.0 1.5"/><path d="M50 10 L64.2 2.6"/><path d="M50 10 L68.0 4.5"/><path d="M50 10 L71.0 6.8"/><path d="M50 10 L74.0 9.0"/></g>
+<path d="M58 46 L52.0 54.0 L60.0 55.0 L68.0 50.0 Z" fill="#ff8a2a" fill-opacity="0.7"/><g stroke="#ffffff" stroke-opacity=".35" stroke-width=".5"><path d="M58 46 L52.0 54.0"/><path d="M58 46 L56.0 54.5"/><path d="M58 46 L60.0 55.0"/><path d="M58 46 L64.0 52.5"/><path d="M58 46 L68.0 50.0"/></g>
+<path d="M14 28 C20 14 40 8 60 9 C78 10 92 18 97 27 C93 37 80 46 60 47 C40 48 20 42 14 28 Z" fill="url(#clownG)"/>
+<g clip-path="url(#lcClown)">
+<path d="M36 4 C31 20 31 36 36 52" stroke="#151515" stroke-width="9.4" fill="none" opacity=".85"/>
+<path d="M36 4 C31 20 31 36 36 52" stroke="#fbfbf8" stroke-width="7" fill="none"/>
+<path d="M66 4 C61 20 61 36 66 52" stroke="#151515" stroke-width="8.9" fill="none" opacity=".85"/>
+<path d="M66 4 C61 20 61 36 66 52" stroke="#fbfbf8" stroke-width="6.5" fill="none"/>
+<path d="M88 4 C83 20 83 36 88 52" stroke="#151515" stroke-width="5.4" fill="none" opacity=".85"/>
+<path d="M88 4 C83 20 83 36 88 52" stroke="#fbfbf8" stroke-width="3" fill="none"/>
+<rect width="100" height="56" filter="url(#lfTex)" opacity=".25"/>
+</g>
+<g clip-path="url(#lcClown)"><path d="M14 28 C20 14 40 8 60 9 C78 10 92 18 97 27 C93 37 80 46 60 47 C40 48 20 42 14 28 Z" stroke="#5a1d00" stroke-opacity=".5" stroke-width="9" fill="none" filter="url(#lfSoft)"/><ellipse cx="66" cy="18" rx="22" ry="5" fill="#ffffff" opacity=".35" filter="url(#lfSoft)"/></g>
+<path d="M70 32 L62.0 40.0 L66.0 43.0 L72.0 40.0 Z" fill="#ffa04a" fill-opacity="0.7"/><g stroke="#ffffff" stroke-opacity=".35" stroke-width=".5"><path d="M70 32 L62.0 40.0"/><path d="M70 32 L64.7 42.0"/><path d="M70 32 L68.0 42.0"/><path d="M70 32 L72.0 40.0"/></g>
+<circle cx="84" cy="24" r="3.4" fill="#111a1f"/><circle cx="84" cy="24" r="1.87" fill="#3a2a10" opacity=".6"/><circle cx="82.8" cy="22.8" r="1.0" fill="#fff" opacity=".9"/>
+</symbol>
+<symbol id="tang" viewBox="0 0 100 60">
+<g class="ftail"><path d="M20 30 L2.0 12.0 L8.0 22.0 L6.0 30.0 L8.0 38.0 L2.0 48.0 Z" fill="#ffd21f" fill-opacity="0.9"/><g stroke="#ffffff" stroke-opacity=".35" stroke-width=".5"><path d="M20 30 L2.0 12.0"/><path d="M20 30 L5.0 17.0"/><path d="M20 30 L8.0 22.0"/><path d="M20 30 L7.0 26.0"/><path d="M20 30 L6.0 30.0"/><path d="M20 30 L7.0 34.0"/><path d="M20 30 L8.0 38.0"/><path d="M20 30 L5.0 43.0"/><path d="M20 30 L2.0 48.0"/></g></g>
+<path d="M40 8 L30.0 4.0 L50.0 -1.0 L72.0 2.0 L86.0 10.0 Z" fill="#1a3f9a" fill-opacity="0.8"/><g stroke="#ffffff" stroke-opacity=".35" stroke-width=".5"><path d="M40 8 L30.0 4.0"/><path d="M40 8 L35.5 2.6"/><path d="M40 8 L40.9 1.3"/><path d="M40 8 L46.4 -0.1"/><path d="M40 8 L52.0 -0.7"/><path d="M40 8 L58.0 0.1"/><path d="M40 8 L64.0 0.9"/><path d="M40 8 L70.0 1.7"/><path d="M40 8 L74.5 3.5"/><path d="M40 8 L78.4 5.6"/><path d="M40 8 L82.2 7.8"/><path d="M40 8 L86.0 10.0"/></g>
+<path d="M40 52 L32.0 58.0 L56.0 61.0 L76.0 52.0 Z" fill="#1a3f9a" fill-opacity="0.8"/><g stroke="#ffffff" stroke-opacity=".35" stroke-width=".5"><path d="M40 52 L32.0 58.0"/><path d="M40 52 L38.0 58.8"/><path d="M40 52 L44.0 59.5"/><path d="M40 52 L50.0 60.2"/><path d="M40 52 L56.0 61.0"/><path d="M40 52 L61.0 58.8"/><path d="M40 52 L66.0 56.5"/><path d="M40 52 L71.0 54.2"/><path d="M40 52 L76.0 52.0"/></g>
+<path d="M18 30 C24 10 52 2 74 8 C86 12 94 22 96 30 C94 38 86 48 74 52 C52 58 24 50 18 30 Z" fill="url(#tangG)"/>
+<g clip-path="url(#lcTang)">
+<path d="M28 30 C40 14 60 12 76 22 C64 20 54 26 48 36 C42 32 34 32 28 30 Z" fill="#0b1f4d" opacity=".9"/>
+<path d="M30 14 C48 6 70 8 84 18" stroke="#0b1f4d" stroke-width="3" fill="none" opacity=".8"/>
+<rect width="100" height="60" filter="url(#lfTex)" opacity=".2"/>
+</g>
+<g clip-path="url(#lcTang)"><path d="M18 30 C24 10 52 2 74 8 C86 12 94 22 96 30 C94 38 86 48 74 52 C52 58 24 50 18 30 Z" stroke="#06143a" stroke-opacity=".5" stroke-width="9" fill="none" filter="url(#lfSoft)"/><ellipse cx="66" cy="20" rx="22" ry="5" fill="#ffffff" opacity=".35" filter="url(#lfSoft)"/></g>
+<circle cx="84" cy="26" r="3" fill="#111a1f"/><circle cx="84" cy="26" r="1.6500000000000001" fill="#3a2a10" opacity=".6"/><circle cx="83.0" cy="24.9" r="0.9" fill="#fff" opacity=".9"/>
+</symbol>
+<symbol id="sardine" viewBox="0 0 62 24">
+<g class="ftail"><path d="M6 12 L0.0 4.0 L3.0 12.0 L0.0 20.0 Z" fill="#9fb7c2" fill-opacity="0.7"/><g stroke="#ffffff" stroke-opacity=".35" stroke-width=".5"><path d="M6 12 L0.0 4.0"/><path d="M6 12 L1.5 8.0"/><path d="M6 12 L3.0 12.0"/><path d="M6 12 L1.5 16.0"/><path d="M6 12 L0.0 20.0"/></g></g>
+<path d="M4 12 C14 5 34 4 50 8 C56 10 59 12 60 13 C58 15 54 17 48 18 C32 21 14 20 4 12 Z" fill="url(#sardG)"/>
+<g clip-path="url(#lcSard)"><path d="M8 12 C24 10 40 10 58 13" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.2" fill="none"/>
+<g fill="#18313d" opacity=".55"><circle cx="40" cy="11" r=".9"/><circle cx="35" cy="11.4" r=".8"/><circle cx="30" cy="11.6" r=".7"/></g></g>
+<circle cx="53" cy="12" r="1.6" fill="#111a1f"/><circle cx="53" cy="12" r="0.8800000000000001" fill="#3a2a10" opacity=".6"/><circle cx="52.4" cy="11.4" r="0.5" fill="#fff" opacity=".9"/>
+</symbol>
+<symbol id="school" viewBox="0 0 400 200">
+<use href="#sardine" x="207" y="140" width="36" height="14" opacity="0.84"/>
+<use href="#sardine" x="182" y="92" width="28" height="11" opacity="0.93"/>
+<use href="#sardine" x="197" y="123" width="50" height="19" opacity="0.79"/>
+<use href="#sardine" x="241" y="69" width="42" height="16" opacity="0.66"/>
+<use href="#sardine" x="107" y="52" width="39" height="15" opacity="0.90"/>
+<use href="#sardine" x="188" y="90" width="44" height="17" opacity="0.84"/>
+<use href="#sardine" x="194" y="108" width="47" height="18" opacity="0.79"/>
+<use href="#sardine" x="172" y="36" width="43" height="17" opacity="0.97"/>
+<use href="#sardine" x="101" y="135" width="38" height="15" opacity="0.97"/>
+<use href="#sardine" x="223" y="90" width="31" height="12" opacity="0.69"/>
+<use href="#sardine" x="273" y="93" width="41" height="16" opacity="0.72"/>
+<use href="#sardine" x="131" y="99" width="36" height="14" opacity="0.83"/>
+<use href="#sardine" x="69" y="65" width="43" height="17" opacity="0.97"/>
+<use href="#sardine" x="333" y="23" width="42" height="16" opacity="0.67"/>
+<use href="#sardine" x="316" y="36" width="48" height="18" opacity="0.83"/>
+<use href="#sardine" x="189" y="79" width="46" height="18" opacity="0.83"/>
+<use href="#sardine" x="194" y="111" width="46" height="18" opacity="1.00"/>
+<use href="#sardine" x="307" y="130" width="37" height="14" opacity="0.66"/>
+<use href="#sardine" x="167" y="153" width="47" height="18" opacity="0.62"/>
+<use href="#sardine" x="184" y="94" width="43" height="17" opacity="0.73"/>
+<use href="#sardine" x="344" y="39" width="39" height="15" opacity="1.00"/>
+<use href="#sardine" x="190" y="112" width="41" height="16" opacity="0.61"/>
+<use href="#sardine" x="223" y="131" width="41" height="16" opacity="0.66"/>
+<use href="#sardine" x="336" y="117" width="35" height="13" opacity="0.98"/>
+<use href="#sardine" x="254" y="81" width="38" height="15" opacity="0.81"/>
+<use href="#sardine" x="142" y="66" width="40" height="15" opacity="0.85"/>
+<use href="#sardine" x="278" y="86" width="37" height="14" opacity="0.89"/>
+<use href="#sardine" x="205" y="127" width="49" height="19" opacity="0.81"/>
+<use href="#sardine" x="190" y="99" width="37" height="14" opacity="0.83"/>
+<use href="#sardine" x="296" y="106" width="42" height="16" opacity="0.62"/>
+<use href="#sardine" x="145" y="74" width="43" height="17" opacity="0.74"/>
+<use href="#sardine" x="169" y="50" width="28" height="11" opacity="0.62"/>
+<use href="#sardine" x="119" y="26" width="33" height="13" opacity="0.78"/>
+<use href="#sardine" x="149" y="85" width="36" height="14" opacity="0.73"/>
+<use href="#sardine" x="136" y="132" width="34" height="13" opacity="0.75"/>
+<use href="#sardine" x="202" y="93" width="40" height="16" opacity="0.89"/>
+<use href="#sardine" x="182" y="121" width="45" height="18" opacity="0.70"/>
+<use href="#sardine" x="229" y="132" width="43" height="17" opacity="0.64"/>
+<use href="#sardine" x="172" y="126" width="46" height="18" opacity="0.78"/>
+<use href="#sardine" x="226" y="85" width="35" height="14" opacity="0.86"/>
+<use href="#sardine" x="257" y="77" width="33" height="13" opacity="0.65"/>
+<use href="#sardine" x="155" y="96" width="45" height="18" opacity="0.94"/>
+<use href="#sardine" x="223" y="124" width="45" height="18" opacity="0.86"/>
+<use href="#sardine" x="222" y="72" width="31" height="12" opacity="0.72"/>
+<use href="#sardine" x="215" y="76" width="35" height="14" opacity="0.77"/>
+<use href="#sardine" x="137" y="116" width="48" height="19" opacity="0.66"/>
+</symbol>
+<symbol id="shark" viewBox="0 0 320 120">
+<g class="ftail"><path d="M36 60 L4 14 C12 30 18 46 22 60 C18 74 12 90 6 106 Z" fill="#4b5f6d"/></g>
+<path d="M150 38 C160 22 170 10 180 2 C184 18 188 30 194 42 Z" fill="#4b5f6d"/>
+<path d="M16 60 C60 30 170 22 252 44 C282 52 304 58 318 62 C304 68 282 76 252 82 C170 100 60 92 16 60 Z" fill="url(#sharkG)"/>
+<g clip-path="url(#lcShark)">
+<path d="M16 60 C60 30 170 22 252 44 C282 52 304 58 318 62 C304 68 282 76 252 82 C170 100 60 92 16 60 Z" stroke="#16222b" stroke-opacity=".5" stroke-width="14" fill="none" filter="url(#lfSoft)"/>
+<path d="M40 52 C120 40 220 42 300 58" stroke="#ffffff" stroke-opacity=".25" stroke-width="8" fill="none" filter="url(#lfSoft)"/>
+<rect width="320" height="120" filter="url(#lfTex)" opacity=".18"/>
+</g>
+<path d="M196 80 C188 92 178 104 166 114 C190 106 208 94 222 84 Z" fill="#5d7180"/>
+<path d="M92 76 C86 82 82 88 78 94 C90 90 100 84 106 80 Z" fill="#5d7180"/>
+<g stroke="#2e3e49" stroke-opacity=".6" stroke-width="1.2" fill="none"><path d="M236 52 q-4 12 0 24"/><path d="M244 51 q-4 12 0 25"/><path d="M252 51 q-4 12 0 24"/></g>
+<circle cx="282" cy="57" r="2.6" fill="#0b1217"/><circle cx="281.2" cy="56.2" r=".8" fill="#fff" opacity=".7"/>
+<path d="M290 70 q10 2 20 -3" stroke="#3a4852" stroke-width="1.4" fill="none" opacity=".7"/>
+</symbol>
+<symbol id="jelly" viewBox="0 0 80 140">
+<g class="tentacles" fill="none">
+<path d="M10.0 44 C4.0 65.0 16.0 86.1 15.3 114.1" stroke="#f3dcff" stroke-opacity="0.47" stroke-width=".7"/>
+<path d="M14.4 44 C8.4 71.5 20.4 99.0 13.6 135.7" stroke="#f3dcff" stroke-opacity="0.49" stroke-width=".7"/>
+<path d="M18.8 44 C12.8 71.1 24.8 98.2 15.5 134.4" stroke="#f3dcff" stroke-opacity="0.44" stroke-width=".7"/>
+<path d="M23.2 44 C17.2 70.5 29.2 97.0 25.2 132.4" stroke="#f3dcff" stroke-opacity="0.38" stroke-width=".7"/>
+<path d="M27.6 44 C21.6 66.9 33.6 89.8 25.7 120.4" stroke="#f3dcff" stroke-opacity="0.31" stroke-width=".7"/>
+<path d="M32.0 44 C26.0 65.4 38.0 86.9 33.1 115.5" stroke="#f3dcff" stroke-opacity="0.32" stroke-width=".7"/>
+<path d="M36.4 44 C30.4 70.3 42.4 96.7 30.9 131.8" stroke="#f3dcff" stroke-opacity="0.48" stroke-width=".7"/>
+<path d="M40.8 44 C34.8 69.6 46.8 95.2 45.9 129.3" stroke="#f3dcff" stroke-opacity="0.47" stroke-width=".7"/>
+<path d="M45.2 44 C39.2 70.9 51.2 97.9 46.1 133.8" stroke="#f3dcff" stroke-opacity="0.25" stroke-width=".7"/>
+<path d="M49.6 44 C43.6 69.9 55.6 95.8 45.7 130.4" stroke="#f3dcff" stroke-opacity="0.32" stroke-width=".7"/>
+<path d="M54.0 44 C48.0 69.4 60.0 94.8 54.3 128.6" stroke="#f3dcff" stroke-opacity="0.35" stroke-width=".7"/>
+<path d="M58.4 44 C52.4 71.2 64.4 98.4 59.7 134.7" stroke="#f3dcff" stroke-opacity="0.34" stroke-width=".7"/>
+<path d="M62.8 44 C56.8 66.7 68.8 89.3 67.1 119.6" stroke="#f3dcff" stroke-opacity="0.37" stroke-width=".7"/>
+<path d="M67.2 44 C61.2 70.2 73.2 96.3 65.4 131.2" stroke="#f3dcff" stroke-opacity="0.30" stroke-width=".7"/>
+<path d="M28 42 C20 62 36 76 26 98 C32 80 24 66 31 44" fill="#f2c9ff" fill-opacity=".28" stroke="#fbe6ff" stroke-opacity=".4" stroke-width=".6"/>
+<path d="M36 42 C28 62 44 76 34 98 C40 80 32 66 39 44" fill="#f2c9ff" fill-opacity=".28" stroke="#fbe6ff" stroke-opacity=".4" stroke-width=".6"/>
+<path d="M44 42 C36 62 52 76 42 98 C48 80 40 66 47 44" fill="#f2c9ff" fill-opacity=".28" stroke="#fbe6ff" stroke-opacity=".4" stroke-width=".6"/>
+<path d="M52 42 C44 62 60 76 50 98 C56 80 48 66 55 44" fill="#f2c9ff" fill-opacity=".28" stroke="#fbe6ff" stroke-opacity=".4" stroke-width=".6"/>
+</g>
+<path d="M4 46 C4 12 76 12 76 46 C70 43 64 48 58 45 C52 49 46 49 40 45 C34 49 28 49 22 45 C16 48 10 43 4 46 Z" fill="url(#jellyG)" stroke="#fbeaff" stroke-opacity=".45" stroke-width=".8"/>
+<g fill="none" stroke="#ffb3e6" stroke-opacity=".55" stroke-width="1.6">
+<path d="M22 32 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0"/>
+<path d="M30 32 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0"/>
+<path d="M42 32 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0"/>
+<path d="M50 32 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0"/>
+</g>
+<ellipse cx="30" cy="24" rx="12" ry="5" fill="#fff" opacity=".35" filter="url(#lfSoft)"/>
+</symbol>
+<symbol id="turtle" viewBox="0 0 140 100">
+<path class="flipper" d="M62 38 C48 16 26 6 10 10 C24 20 38 32 54 46 Z" fill="#6d7a4c"/>
+<path d="M62 64 C48 84 32 94 20 92 C32 82 42 72 52 58 Z" fill="#5d6a40"/>
+<path d="M30 52 C26 48 18 48 12 52 C18 56 26 56 30 52 Z" fill="#5d6a40"/>
+<ellipse cx="66" cy="52" rx="40" ry="26" fill="url(#shellTG)"/>
+<g fill="none" stroke="#2a1f0e" stroke-opacity=".55" stroke-width="1.1">
+<path d="M50 38 L62 34 L76 36 L84 46 L78 60 L62 64 L50 58 L44 48 Z"/><path d="M62 34 L58 28 M76 36 L84 30 M84 46 L98 44 M78 60 L88 70 M62 64 L60 76 M50 58 L38 66 M44 48 L30 46"/>
+</g>
+<g fill="#d9b25c" opacity=".35"><ellipse cx="64" cy="48" rx="8" ry="6"/><ellipse cx="80" cy="44" rx="5" ry="4"/><ellipse cx="52" cy="44" rx="5" ry="4"/></g>
+<ellipse cx="60" cy="40" rx="22" ry="7" fill="#fff" opacity=".18" filter="url(#lfSoft)"/>
+<path d="M104 46 C112 40 126 42 130 50 C126 58 114 60 104 56 Z" fill="#7b8752"/>
+<g fill="#4f5a33" opacity=".7"><path d="M112 44 l4 2 -3 3z"/><path d="M118 46 l4 1 -2 4z"/><path d="M110 52 l4 0 -2 3z"/></g>
+<circle cx="122" cy="48" r="2" fill="#111"/><circle cx="121.4" cy="47.4" r=".6" fill="#fff"/>
+</symbol>
+ <symbol id="angler" viewBox="0 0 150 110">
+  <path d="M70 28 C80 6 104 2 118 10" stroke="#3d4a63" stroke-width="2.5" fill="none"/>
+  <circle class="lure" cx="120" cy="12" r="16" fill="url(#lureG)"/>
+  <circle cx="120" cy="12" r="4" fill="#fffbd1"/>
+  <path class="ftail" d="M22 60 L2 38 L8 60 L2 84 Z" fill="#232b3d"/>
+  <path d="M20 60 C24 26 92 18 124 50 C130 58 130 66 124 72 C92 104 24 96 20 60 Z" fill="#273148"/>
+  <path d="M84 70 L126 66 L120 80 C104 90 90 86 84 70 Z" fill="#0b0f1a"/>
+  <path d="M90 70 l3 6 3 -6 3 6 3 -6 3 6 3 -6 3 6 3 -6 3 6 3 -6" stroke="#e9eef7" stroke-width="1.6" fill="none"/>
+  <circle cx="100" cy="46" r="6" fill="#0b0f1a"/><circle cx="101" cy="45" r="2.2" fill="#7ff9e3"/>
+ </symbol>
+ <symbol id="starfish" viewBox="0 0 60 60">
+  <path d="M30.0,4.0 L36.5,22.1 L55.7,22.7 L40.5,34.4 L45.9,52.8 L30.0,42.0 L14.1,52.8 L19.5,34.4 L4.3,22.7 L23.5,22.1 Z" fill="url(#starG)" stroke="#e8505b" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#ffd2b8"><circle cx="30" cy="30" r="2"/><circle cx="30" cy="18" r="1.4"/><circle cx="40" cy="27" r="1.4"/><circle cx="36" cy="39" r="1.4"/><circle cx="24" cy="39" r="1.4"/><circle cx="20" cy="27" r="1.4"/></g>
+ </symbol>
+ <symbol id="shell" viewBox="0 0 60 54">
+  <path d="M30 48 L4 24 Q30 -8 56 24 Z" fill="url(#shellG)" stroke="#e58aa2" stroke-width="1.5" stroke-linejoin="round"/>
+  <g stroke="#e58aa2" stroke-width="1.2"><path d="M30 48 L54.0 14.5" /><path d="M30 48 L48.4 6.5" /><path d="M30 48 L39.9 1.2" /><path d="M30 48 L30.0 -0.7" /><path d="M30 48 L20.1 1.2" /><path d="M30 48 L11.6 6.5" /><path d="M30 48 L6.0 14.5" /></g>
+  <path d="M22 46 h16 l-3 6 h-10 z" fill="#f7a6b8"/>
+ </symbol>
+ </svg>
+
+<div id="sea" aria-hidden="true"></div>
+<div id="rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<!-- the guide -->
+
+
+<!-- depth gauge -->
+<aside id="gauge" aria-label="Current depth">
+  <div class="gauge-track"><div class="gauge-fill"></div><div class="gauge-dot"></div></div>
+  <div class="gauge-read"><span id="depth">0</span> m</div>
+  <div class="gauge-zone" id="zone">Surface</div>
+</aside>
+
+<nav id="dive-nav" aria-label="Sections">
+  <a href="#surface">Surface</a>
+  <a href="#interests">Interests</a>
+  <a href="#education">Education</a>
+  <a href="#research">Research</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+
+<!-- SURFACE -->
+<section id="surface" class="zone hero" data-depth="0">
+  <div class="life" aria-hidden="true"><svg class="cr swim r" viewBox="0 0 100 56" style="top:84%;--d:26s;--delay:-4s;width:70px"><use href="#clown"/></svg><svg class="cr swim r" viewBox="0 0 100 56" style="top:89%;--d:26s;--delay:-6s;width:56px"><use href="#clown"/></svg><svg class="cr swim r" viewBox="0 0 100 56" style="top:93%;--d:26s;--delay:-5s;width:62px"><use href="#clown"/></svg><svg class="cr swim l" viewBox="0 0 100 60" style="top:96%;--d:32s;--delay:-12s;width:84px"><use href="#tang"/></svg><svg class="cr swim r slow" viewBox="0 0 140 100" style="top:76%;--d:60s;--delay:-20s;width:150px"><use href="#turtle"/></svg><svg class="cr swim l school" viewBox="0 0 400 200" style="top:6%;--d:40s;--delay:-14s;width:420px"><use href="#school"/></svg></div>
+  <div class="surface" aria-hidden="true">
+    <div class="sheet">
+      <svg class="tex rip"><rect width="100%" height="100%" filter="url(#rippleF)"/></svg>
+      <svg class="tex cau"><rect width="100%" height="100%" filter="url(#causticF)"/></svg>
+      <svg class="tex cau b"><rect width="100%" height="100%" filter="url(#causticF)"/></svg>
+    </div>
+    <div class="sun"></div>
+  </div>
+  <div class="hero-inner">
+    <p class="eyebrow">Machine Learning · Data Analysis · Web Development</p>
+    <h1><span class="w" style="--i:0">Moumita</span> <span class="w" style="--i:1">Heena</span><br><span class="w" style="--i:2">Haque</span> <em class="w" style="--i:3">Sunayna</em></h1>
+    <p class="lead">I work across machine learning, data analysis and software development. I build and test models carefully, turn large and messy data into clear, usable findings, and develop full-stack web applications. Having taught more than 3,500 students, I can explain technical work clearly to any audience.</p>
+    <ul class="facts">
+      <li><b>Machine &amp; deep learning</b> · PyTorch, TensorFlow, scikit-learn, XGBoost</li>
+      <li><b>Computer vision</b> · segmentation of satellite and medical images</li>
+      <li><b>Data analysis</b> · Python, pandas, SQL, statistics, visualisation</li>
+      <li><b>Full-stack development</b> · React, Node.js, MongoDB, PHP, MySQL</li>
+      <li><b>Reliable ML</b> · fair model comparison, uncertainty, SHAP explanations</li>
+      <li><b>Geospatial data</b> · Google Earth Engine, QGIS, ArcGIS, GDAL</li>
+    </ul>
+    <div class="links">
+      <a class="pill" href="https://github.com/sunayna-h" target="_blank" rel="noopener">GitHub</a>
+      <a class="pill" href="https://orcid.org/0009-0008-9239-8525" target="_blank" rel="noopener">ORCID</a>
+      <a class="pill" href="mailto:sunaynahaque2002@gmail.com">Email</a>
+    </div>
+    <p class="scroll-hint">Scroll to dive <span>↓</span></p>
+  </div>
+</section>
+
+<!-- SUNLIGHT ZONE -->
+<section id="interests" class="zone" data-depth="200" data-zone="Sunlight zone">
+  <div class="life" aria-hidden="true"><svg class="cr swim l slow" viewBox="0 0 320 120" style="top:8%;--d:46s;--delay:-10s;width:340px"><use href="#shark"/></svg><svg class="cr swim r school" viewBox="0 0 400 200" style="top:48%;--d:34s;--delay:-6s;width:520px"><use href="#school"/></svg><svg class="cr swim r" viewBox="0 0 100 60" style="top:88%;--d:30s;--delay:-3s;width:76px"><use href="#tang"/></svg><svg class="cr swim r" viewBox="0 0 100 60" style="top:92%;--d:30s;--delay:-5s;width:60px"><use href="#tang"/></svg></div>
+  <header class="zone-head reveal"><span class="depth-tag">200 m · Sunlight zone</span><h2>What I want to explore</h2></header>
+  <div class="grid three">
+    <article class="card reveal"><div class="ico">✦</div><h3>Methodological novelty</h3><p>Developing new models rather than only applying existing ones, with architectures and training strategies that move the field forward where current models fall short.</p></article>
+    <article class="card reveal"><div class="ico">◎</div><h3>Reliable &amp; efficient AI</h3><p>Uncertainty estimation, Bayesian models and ensembles, and fair comparison of models of equal size, so a result means what it claims.</p></article>
+    <article class="card reveal"><div class="ico">⬡</div><h3>Computer vision &amp; medical imaging</h3><p>Segmentation and pixel-level prediction when labelled data are scarce, the setting shared by satellites and scanners alike.</p></article>
+    <article class="card reveal"><div class="ico">◈</div><h3>Explainable AI &amp; data analysis</h3><p>Understanding what a model has learned, and drawing sound conclusions from large, imperfect datasets.</p></article>
+    <article class="card reveal"><div class="ico">❋</div><h3>AI for good</h3><p>Public health, agriculture, animal welfare, disaster response and pollution monitoring.</p></article>
+    <article class="card reveal"><div class="ico">∿</div><h3>Time-series &amp; prediction</h3><p>Modelling under distribution shift: transfer across time, across sensors and across cities.</p></article>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="zone" data-depth="600" data-zone="Twilight zone">
+  <div class="life" aria-hidden="true"><svg class="cr float" viewBox="0 0 80 140" style="left:6%;top:62%;--d:9s;width:70px"><use href="#jelly"/></svg><svg class="cr float" viewBox="0 0 80 140" style="right:3%;top:14%;--d:11s;width:56px"><use href="#jelly"/></svg><svg class="cr float" viewBox="0 0 80 140" style="right:8%;top:76%;--d:8s;width:44px"><use href="#jelly"/></svg></div>
+  <header class="zone-head reveal"><span class="depth-tag">600 m · Twilight zone</span><h2>Education</h2></header>
+  <div class="timeline">
+    <article class="card wide reveal">
+      <div class="when">Fall 2022 – Fall 2026 (expected)</div>
+      <h3>B.Sc. in Computer Science and Engineering</h3>
+      <p class="where">BRAC University, Dhaka</p>
+      <p>Thesis: <em>A Data-Driven Analysis of Urban Heat Islands Using Satellite Imagery and Hybrid Deep Learning Techniques</em>, supervised by Mushfique Nasir Probor and co-supervised by Dr. Md. Ashraful Alam and Dr. Md. Golam Rabiul Alam.</p>
+    </article>
+    <article class="card wide reveal">
+      <div class="when">2021 · 2019</div>
+      <h3>Higher Secondary &amp; Secondary School Certificates (Science)</h3>
+      <p class="where">Scholars’ School and College, Dhaka</p>
+    </article>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research" class="zone" data-depth="1500" data-zone="Midnight zone">
+  <div class="life" aria-hidden="true"><svg class="cr swim l slow" viewBox="0 0 150 110" style="top:46%;--d:70s;--delay:-30s;width:150px"><use href="#angler"/></svg><svg class="cr float glow" viewBox="0 0 80 140" style="left:5%;top:82%;--d:10s;width:52px"><use href="#jelly"/></svg></div>
+  <header class="zone-head reveal"><span class="depth-tag">1,500 m · Midnight zone</span><h2>Research</h2>
+    <p class="sub reveal">Undergraduate Researcher, Department of CSE, BRAC University · Fall 2025 – Present</p></header>
+
+  <div class="stats reveal">
+    <div><b data-count="21">0</b><span>models compared at one parameter budget</span></div>
+    <div><b data-count="80" data-suffix="+ GB">0</b><span>of satellite, weather &amp; station data harmonised</span></div>
+    <div><b data-count="30" data-suffix=" m">0</b><span>heat maps, downscaled from 1 km and 100 m</span></div>
+    <div><b data-count="69">0</b><span>cloud-hidden monsoon dates gap-filled</span></div>
+  </div>
+
+  <div class="grid two">
+    <article class="card reveal"><h3>Heat islands &amp; dengue</h3><p>Retrieved land surface temperature with mono-window and split-window algorithms, built heat maps of Dhaka, located hotspots and long-term trends (Getis–Ord Gi*, Mann–Kendall), and linked heat-island intensity to reported dengue incidence.</p></article>
+    <article class="card reveal"><h3>Downscaling &amp; gap-filling</h3><p>Downscaled coarse thermal data to 30 m. The best model, a residual U-Net, reached 1.73 K RMSE (R² = 0.927). A two-scale formulation showed that 79% of gap-filling error comes from the daily level, not from the choice of architecture.</p></article>
+    <article class="card reveal"><h3>Strict evaluation</h3><p>Date-level and location-level splits, 4-fold cross-fitting and an automated leakage audit, so that no test information ever reaches training.</p></article>
+    <article class="card reveal"><h3>Ablation, uncertainty &amp; robustness</h3><p>Equal-budget ablation showed the model learns from reflectance and built form, not the coarse input. Fusing three model families raised 95% interval coverage from 0.26 to 0.76 at almost no cost in accuracy.</p></article>
+    <article class="card reveal"><h3>Labelled heat maps</h3><p>Every location labelled into five thermal zones by level and stability to pinpoint persistently hot areas; the city core is warmer than its surroundings on 83% of 390 dates.</p></article>
+    <article class="card reveal"><h3>Explainability</h3><p>SHAP attribution and ablation studies to test what each model has actually learned.</p></article>
+  </div>
+
+  <h3 class="mini-head reveal">Publications &amp; manuscripts</h3>
+  <div class="grid one">
+    <article class="card pub reveal"><span class="tag">Journal manuscript · complete</span><h4>Morphology-Aware Multi-Sensor Fusion for Fine-Scale Urban Land Surface Temperature Downscaling in a High-Density Megacity</h4><p>Habib, F. B., <b>Haque Sunayna, M. H.</b>, Chowdhury, P., Probor, M. N., Alam, M. A. To be submitted to <em>IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing</em>.</p></article>
+    <article class="card pub reveal"><span class="tag">B.Sc. thesis · 2026</span><h4>A Data-Driven Analysis of Urban Heat Islands Using Satellite Imagery and Hybrid Deep Learning Techniques</h4><p>Habib, F. B., <b>Haque Sunayna, M. H.</b>, Chowdhury, P., et al. BRAC University. Deposit in the BRAC University Institutional Repository in process.</p></article>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="zone" data-depth="3000" data-zone="Abyssal zone">
+  <div class="life" aria-hidden="true"><svg class="cr float glow" viewBox="0 0 80 140" style="right:2%;top:30%;--d:12s;width:64px"><use href="#jelly"/></svg><svg class="cr swim r slow" viewBox="0 0 150 110" style="top:88%;--d:80s;--delay:-50s;width:120px"><use href="#angler"/></svg></div>
+  <header class="zone-head reveal"><span class="depth-tag">3,000 m · Abyssal zone</span><h2>Projects &amp; ongoing research</h2></header>
+  <div class="grid two">
+    <article class="card glow reveal"><span class="tag">Medical imaging</span><h3>Polyp Segmentation with Calibrated Uncertainty</h3><p>U-Net versus attention U-Net on colonoscopy images at an equal parameter budget, with a near-duplicate-aware split and Monte Carlo dropout uncertainty. Dice 0.82 on held-out images; pixel uncertainty flags errors with AUROC 0.90; temperature scaling halves calibration error.</p><a class="more" href="https://github.com/sunayna-h/polyp-segmentation-uncertainty" target="_blank" rel="noopener">View code →</a></article>
+    <article class="card glow reveal"><span class="tag">Ongoing</span><h3>Where Help Is Needed First</h3><p>Uncertainty-aware change detection for rapid damage triage after disasters and conflict.</p></article>
+    <article class="card glow reveal"><span class="tag">Ongoing</span><h3>Pollution Fingerprints from Orbit</h3><p>Detecting unregistered industry in residential areas for evidence-based compliance rating.</p></article>
+    <article class="card glow reveal"><span class="tag">Ongoing</span><h3>Urban Waste Heat in Dhaka</h3><p>Recovery potential from multi-temporal thermal observation and urban morphology.</p></article>
+    <article class="card reveal"><span class="tag">Full-stack</span><h3>FinAssist</h3><p>Personal-finance assistant built with React, Node.js, Express and MongoDB.</p><a class="more" href="https://github.com/sunayna-h/FinAssist2" target="_blank" rel="noopener">View code →</a></article>
+    <article class="card reveal"><span class="tag">Team project · applied AI</span><h3>Employee Management System</h3><p>Built the task module, where Google Gemini reads an uploaded project document and drafts tasks for a manager to review.</p><a class="more" href="https://github.com/sunayna-h/employee_management" target="_blank" rel="noopener">View code →</a></article>
+    <article class="card reveal"><span class="tag">Web</span><h3>Cycle-Tracking Web App</h3><p>Health-tracking web application built with PHP and MySQL.</p></article>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="zone" data-depth="6000" data-zone="Hadal zone">
+  <div class="life" aria-hidden="true"><svg class="cr float glow" viewBox="0 0 80 140" style="left:4%;top:70%;--d:9s;width:48px"><use href="#jelly"/></svg><svg class="cr float glow" viewBox="0 0 80 140" style="right:3%;top:12%;--d:13s;width:58px"><use href="#jelly"/></svg></div>
+  <header class="zone-head reveal"><span class="depth-tag">6,000 m · Hadal zone</span><h2>Skills</h2></header>
+  <div class="skills">
+    <div class="skill-group reveal"><h3>Deep learning</h3><ul class="chips"><li>U-Net</li><li>Attention U-Net</li><li>Residual U-Net</li><li>UNet++</li><li>DeepLabv3+</li><li>EfficientNet</li><li>ConvNeXt-U-Net</li><li>ResNet</li><li>Vision Transformer</li><li>Hybrid Transformer–CNN</li><li>LSTM with attention</li><li>Bayesian NN</li><li>TabNet</li><li>MLP / ANN</li></ul></div>
+    <div class="skill-group reveal"><h3>Machine learning &amp; hybrids</h3><ul class="chips"><li>XGBoost</li><li>LightGBM</li><li>Gradient boosting</li><li>Random forest</li><li>SVM</li><li>k-NN</li><li>Linear &amp; ridge regression</li><li>Model fusion &amp; stacking</li><li>U-Net + BNN + boosting hybrid</li></ul></div>
+    <div class="skill-group reveal"><h3>Analysis</h3><ul class="chips"><li>SHAP</li><li>Ablation studies</li><li>Uncertainty calibration</li><li>Getis–Ord Gi*</li><li>Mann–Kendall</li><li>Statistical testing</li><li>Split-window retrieval</li><li>Leakage audits</li></ul></div>
+    <div class="skill-group reveal"><h3>Frameworks &amp; data</h3><ul class="chips"><li>PyTorch</li><li>TensorFlow / Keras</li><li>scikit-learn</li><li>NumPy</li><li>pandas</li><li>xarray</li><li>rasterio</li><li>GDAL</li><li>Google Earth Engine</li><li>QGIS</li><li>ArcGIS</li></ul></div>
+    <div class="skill-group reveal"><h3>Programming &amp; web</h3><ul class="chips"><li>Python</li><li>C</li><li>C++</li><li>Java</li><li>JavaScript</li><li>HTML / CSS</li><li>SQL (MySQL)</li><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>PHP</li></ul></div>
+    <div class="skill-group reveal"><h3>Tools</h3><ul class="chips"><li>Git &amp; GitHub</li><li>Jupyter</li><li>VS Code</li><li>LaTeX</li><li>Netlify</li></ul></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE & LANGUAGES -->
+<section id="experience" class="zone" data-depth="8500" data-zone="Trench">
+  <header class="zone-head reveal"><span class="depth-tag">8,500 m · The trench</span><h2>Experience &amp; languages</h2></header>
+  <div class="grid two">
+    <article class="card reveal"><div class="when">Apr 2021 – Present</div><h3>Senior Instructor</h3><p class="where">St. John’s Tutorial, Dhaka</p><p>IELTS, TOEFL and spoken English. Taught more than 3,500 students; design curricula and assessments, and train new instructors.</p></article>
+    <article class="card reveal"><h3>Languages</h3>
+      <ul class="langs">
+        <li><b>Bangla</b><span class="bar"><i style="--w:100%"></i></span><small>Native</small></li>
+        <li><b>English</b><span class="bar"><i style="--w:95%"></i></span><small>Full professional</small></li>
+        <li><b>Hindi</b><span class="bar"><i style="--w:60%"></i></span><small>Conversational</small></li>
+        <li><b>French</b><span class="bar"><i style="--w:25%"></i></span><small>Beginner, learning</small></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- SEA FLOOR -->
+<section id="contact" class="zone floor" data-depth="10935" data-zone="Sea floor">
+  <div class="life" aria-hidden="true"><svg class="cr still" viewBox="0 0 60 60" style="left:22%;bottom:40px;width:46px;transform:rotate(18deg)"><use href="#starfish"/></svg><svg class="cr still" viewBox="0 0 60 54" style="left:34%;bottom:30px;width:40px"><use href="#shell"/></svg><svg class="cr still" viewBox="0 0 60 60" style="right:24%;bottom:56px;width:38px;transform:rotate(-12deg)"><use href="#starfish"/></svg><svg class="cr still" viewBox="0 0 60 54" style="right:14%;bottom:36px;width:34px;transform:rotate(14deg)"><use href="#shell"/></svg><svg class="cr still" viewBox="0 0 60 60" style="left:52%;bottom:24px;width:30px;transform:rotate(40deg)"><use href="#starfish"/></svg><svg class="cr swim l slow" viewBox="0 0 150 110" style="top:34%;--d:90s;--delay:-20s;width:110px"><use href="#angler"/></svg></div>
+  <header class="zone-head reveal"><span class="depth-tag">10,935 m · Challenger Deep</span><h2>You reached the bottom</h2></header>
+  <div class="treasure reveal">
+    <p>Thank you for diving this far. I am always happy to talk about research, collaboration or a good dataset.</p>
+    <div class="links">
+      <a class="pill big" href="mailto:sunaynahaque2002@gmail.com">sunaynahaque2002@gmail.com</a>
+      <a class="pill" href="https://github.com/sunayna-h" target="_blank" rel="noopener">GitHub</a>
+      <a class="pill" href="https://orcid.org/0009-0008-9239-8525" target="_blank" rel="noopener">ORCID</a>
+    </div>
+    <a class="pill ghost" href="#surface">Swim back to the surface ↑</a>
+  </div>
+  <div class="seabed" aria-hidden="true">
+    <div class="plane"><svg class="tex"><rect width="100%" height="100%" filter="url(#sandF)"/></svg></div>
+    <svg class="rocks" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice">
+      <g filter="url(#rockF)" fill="url(#rockG)">
+        <path d="M70 300 C60 230 130 190 210 205 C280 215 320 260 330 300 Z"/>
+        <path d="M300 300 C310 268 350 255 385 266 C410 274 420 290 422 300 Z"/>
+        <path d="M1080 300 C1090 245 1160 222 1230 236 C1290 250 1310 280 1312 300 Z"/>
+        <path d="M1290 300 C1300 276 1330 268 1356 276 C1374 282 1380 294 1380 300 Z"/>
+        <path d="M760 300 C770 284 800 279 824 285 C838 289 842 296 842 300 Z"/>
+      </g>
+    </svg>
+    <div class="silt"></div>
+  </div>
+  <footer>© 2026 Moumita Heena Haque Sunayna</footer>
+</section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
